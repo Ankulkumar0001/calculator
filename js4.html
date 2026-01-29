@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <style>
+            body
+            {
+                background-color: #8E6E53;
+            }
+        h1
+            {
+                text-align: center;
+            }
+        table
+        {
+            box-shadow: 0px 0px 20px rgb(35, 50, 40);
+            padding: 20px;
+            border-radius: 10px;
+            background-color:rgb(15, 2, 44);
+        }
+        button
+        {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            border: 0px;
+            outline: 0px;
+            box-shadow: 0px 0px 10px teal;
+            font-weight: bold;
+            margin-left: 8px;
+            font-size: 25px;
+
+        }
+        button:hover
+        {
+            box-shadow: inset 0px 0px 20px teal;
+        }
+        input
+        {
+            text-align: right;
+            width: 100%;
+            height: 60px;
+            font-size: 25px;
+            font-weight: bold;
+            border: 0px;
+            outline: 0px;
+            border-radius: 10px;
+            
+        }
+        #btn1
+        {
+            width: 90%;
+            background-color: rgb(75, 75, 225);
+        }
+        #ac
+        {
+            background-color: rgb(75,75, 225);
+        }
+    </style>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <h1>Calculator</h1>
+        <table align="center" cellpadding="10px">
+            <tr>
+                <td colspan="4">
+                    <input type="text" placeholder="0" readonly id="t1">
+                </td>
+
+            </tr>
+            <tr>
+                <td><button id="ac" onclick="cleanup()">AC</button></td>
+                <td><button id="ac" onclick="backup()">&larr;</button></td>
+                <td onclick=" mybtn('+')"><button>+</button></td>
+                <td onclick=" mybtn('-')"><button>-</button></td>
+            </tr>
+            <tr>
+                <td><button onclick=" mybtn('7')">7</button></td>
+                <td><button onclick=" mybtn('8')">8</button></td>
+                <td><button onclick=" mybtn('9')">9</button></td>
+                <td><button onclick=" mybtn('*')">X</button></td>
+            </tr>
+            <tr>
+                <td><button onclick=" mybtn('4')">4</button></td>
+                <td><button onclick=" mybtn('5')">5</button></td>
+                <td><button onclick=" mybtn('6')">6</button></td>
+                <td><button onclick=" mybtn('/')">/</button></td>
+            </tr>
+            <tr>
+                <td><button onclick=" mybtn('1')">1</button></td>
+                <td><button onclick=" mybtn('2')">2</button></td>
+                <td><button onclick=" mybtn('3')">3</button></td>
+                <td><button onclick=" mybtn('%')">%</button></td>
+            </tr>
+            <tr>
+                <td><button onclick=" mybtn('0')">0</button></td>
+                <td><button onclick=" mybtn('.')">.</button></td>
+                <td colspan="2"><button onclick="result()" id="btn1" >=</button></td>
+
+            </tr>
+        </table>
+
+        <script>
+
+            var status = 1;
+
+            function mybtn(x)
+            {
+                if(status==2)
+            {
+                t1.value = "";
+                status = 1;
+            }
+                t1.value += x;
+
+                // text to speech
+                const msg = new SpeechSynthesisUtterance(x);
+                window.speechSynthesis.speak(msg);
+            }
+            function result()
+            {
+                var ans = eval(t1.value);
+                t1.value = ans;
+                status = 2;
+                const msg = new SpeechSynthesisUtterance(ans);
+                window.speechSynthesis.speak(msg);
+            }
+            function cleanup(r)
+            {
+                t1.value = "";
+
+                const msg = new SpeechSynthesisUtterance("clear");
+                window.speechSynthesis.speak(msg);
+            }
+            function backup()
+            {
+              
+                t1.value = t1.value.slice(0, -1);
+
+                const msg = new SpeechSynthesisUtterance("back");
+                window.speechSynthesis.speak(msg);
+           
+
+            }
+        </script>
+    </body>
+</html>
